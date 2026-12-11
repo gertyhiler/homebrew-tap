@@ -1,8 +1,8 @@
 class Projects < Formula
   desc "Fuzzy picker for local and SSH Git repositories and worktrees"
   homepage "https://github.com/gertyhiler/projects"
-  url "https://github.com/gertyhiler/projects/releases/download/v0.3.1/projects-0.3.1.tar.gz"
-  sha256 "4dba0c62caa5ca8e5c066036733392947dee1f1c34eb4d4c21ece6d91d7e8f28"
+  url "https://github.com/gertyhiler/projects/releases/download/v0.3.2/projects-0.3.2.tar.gz"
+  sha256 "1955ed406facb0b66ab5b9fc8866c6e86b129c4b422f5b577b1596c2586e4fc0"
   license "MIT"
 
   depends_on "fzf"
