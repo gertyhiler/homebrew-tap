@@ -4,6 +4,8 @@ class Wh < Formula
   version "0.6.0"
   license "MIT"
 
+  depends_on "git"
+
   on_macos do
     on_arm do
       url "https://github.com/gertyhiler/workspace-harness/releases/download/v#{version}/wh_#{version}_darwin_arm64.tar.gz"
@@ -27,8 +29,6 @@ class Wh < Formula
       sha256 "e5c8b2d4be828a8ee1df5fe3f605d027d938299c4b49e410d9e065f95eb1211c"
     end
   end
-
-  depends_on "git"
 
   def install
     bin.install "wh"
