@@ -18,6 +18,21 @@ brew update
 brew upgrade gertyhiler/tap/projects
 ```
 
+## Workspace Harness
+
+Install [Workspace Harness](https://github.com/gertyhiler/workspace-harness) on macOS or Linux (ARM64 or x86-64).
+
+```sh
+brew tap gertyhiler/tap
+brew trust --formula gertyhiler/tap/wh
+brew install gertyhiler/tap/wh
+wh --version
+```
+
+The formula installs the CLI and an example workspace. It leaves hooks, schedules and existing workspace maps unchanged. If you already have a manual installation, check `type -a wh` and any absolute paths in your hooks.
+
+Update with `brew update` followed by `brew upgrade gertyhiler/tap/wh`.
+
 ## Link Router
 
 Install the [Link Router](https://github.com/gertyhiler/link-router) menu bar app:
@@ -37,7 +52,10 @@ Update with `brew update` followed by
 
 ## Release updates
 
-Each formula update points to a versioned GitHub Release asset and records its
+For Workspace Harness, update the version and all four SHA-256 values in
+`Formula/wh.rb` from the release checksums. Run `brew test gertyhiler/tap/wh`.
+
+Each projects formula update points to a versioned GitHub Release asset and records its
 SHA256. To publish an update, create the release in `gertyhiler/projects`,
 download its `projects-<version>.tar.gz` asset, and update the URL and SHA256
 in `Formula/projects.rb`. Verify with `brew upgrade gertyhiler/tap/projects`
