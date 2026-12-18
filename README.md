@@ -33,6 +33,23 @@ The formula installs the CLI and an example workspace. It leaves hooks, schedule
 
 Update with `brew update` followed by `brew upgrade gertyhiler/tap/wh`.
 
+## Project Harness
+
+Install [Project Harness](https://github.com/gertyhiler/project-harness) on macOS or Linux (ARM64 or x86-64).
+
+```sh
+brew tap gertyhiler/tap
+brew trust --formula gertyhiler/tap/ph
+brew install gertyhiler/tap/ph
+ph --version
+ph start
+```
+
+Run `ph inspect .` from a project directory for a read-only audit. The CLI includes
+the offline handbook. Installation leaves project files and agent settings unchanged.
+
+Update with `brew update` followed by `brew upgrade gertyhiler/tap/ph`.
+
 ## Link Router
 
 Install the [Link Router](https://github.com/gertyhiler/link-router) menu bar app:
