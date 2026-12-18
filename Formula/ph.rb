@@ -6,25 +6,25 @@ class Ph < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/gertyhiler/project-harness/releases/download/v0.2.0/ph_0.2.0_darwin_arm64.tar.gz"
-      sha256 "cdfd942497b1ae3b82d539d5a893a5c53b8f069457dcdf67e3339b60140e3eef"
+      url "https://github.com/gertyhiler/project-harness/releases/download/v0.2.1/ph_0.2.1_darwin_arm64.tar.gz"
+      sha256 "e895107a5d2f305e7a5b975e8b748bc2bc5ecce01713750f9d9fe709c00547ba"
     end
 
     on_intel do
-      url "https://github.com/gertyhiler/project-harness/releases/download/v0.2.0/ph_0.2.0_darwin_amd64.tar.gz"
-      sha256 "298e3d070afbdf15897dbde4700f18ee1b6b6c9c47b541543c9be787980a46c5"
+      url "https://github.com/gertyhiler/project-harness/releases/download/v0.2.1/ph_0.2.1_darwin_amd64.tar.gz"
+      sha256 "3a717987ef1aec7cf61502c2a24ff475d59e53a8e6415930a1ebd250355f7d92"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/gertyhiler/project-harness/releases/download/v0.2.0/ph_0.2.0_linux_arm64.tar.gz"
-      sha256 "6b32ea7ec164c24442d1a2f923f01051dfb2628d686a878217871c75c702dbb2"
+      url "https://github.com/gertyhiler/project-harness/releases/download/v0.2.1/ph_0.2.1_linux_arm64.tar.gz"
+      sha256 "bfd0c7f9db434b988baea4403d816a9eb99d105c30729b8ca5331529214beac0"
     end
 
     on_intel do
-      url "https://github.com/gertyhiler/project-harness/releases/download/v0.2.0/ph_0.2.0_linux_amd64.tar.gz"
-      sha256 "0a8132976849cac9d30f94b4aa04ec4d09e27708f6e5d7460c645e27974869b4"
+      url "https://github.com/gertyhiler/project-harness/releases/download/v0.2.1/ph_0.2.1_linux_amd64.tar.gz"
+      sha256 "b28bfdaf2b57f90b1a3f7a26e487cf5e75e8f67573001e2d02c98ea411213df8"
     end
   end
 
