@@ -7,25 +7,25 @@ class Wh < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.6.0/wh_0.6.0_darwin_arm64.tar.gz"
-      sha256 "0d0499402bde6ddfa5736153d56aa925d86d2874c93e0aafefe6279a1efeefe2"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.7.0/wh_0.7.0_darwin_arm64.tar.gz"
+      sha256 "2140c9f1e953ffd1f78cf97c080f8e5457785315052909264623faf3c7c9eb24"
     end
 
     on_intel do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.6.0/wh_0.6.0_darwin_amd64.tar.gz"
-      sha256 "f12e5d83448f162282fca79364783638b1b07363b4739237cf6f71e637485612"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.7.0/wh_0.7.0_darwin_amd64.tar.gz"
+      sha256 "3189835490323fb877c4227b0ec7e78b5efcaf96ca1894b007107212c5137b32"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.6.0/wh_0.6.0_linux_arm64.tar.gz"
-      sha256 "0159bfeeb85e3fb3f8181b81a8576c1d443644b6e79f41452ced9852386f4c33"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.7.0/wh_0.7.0_linux_arm64.tar.gz"
+      sha256 "f424bfc665d126b806a444935a69d6cbc73f6ead04837127fa559222fe6ee4f8"
     end
 
     on_intel do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.6.0/wh_0.6.0_linux_amd64.tar.gz"
-      sha256 "e5c8b2d4be828a8ee1df5fe3f605d027d938299c4b49e410d9e065f95eb1211c"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.7.0/wh_0.7.0_linux_amd64.tar.gz"
+      sha256 "e38e99ec41b879e543df5e1cf47ca52dc62294a437a4bceadc4b4fc38bb6562a"
     end
   end
 
