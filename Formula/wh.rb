@@ -7,35 +7,37 @@ class Wh < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.7.0/wh_0.7.0_darwin_arm64.tar.gz"
-      sha256 "2140c9f1e953ffd1f78cf97c080f8e5457785315052909264623faf3c7c9eb24"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.8.0/wh_0.8.0_darwin_arm64.tar.gz"
+      sha256 "9cd982bc12c1149cfe71a872d6ff72fe0bd19801d3cbda945e4cbabd2e7fa728"
     end
 
     on_intel do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.7.0/wh_0.7.0_darwin_amd64.tar.gz"
-      sha256 "3189835490323fb877c4227b0ec7e78b5efcaf96ca1894b007107212c5137b32"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.8.0/wh_0.8.0_darwin_amd64.tar.gz"
+      sha256 "5f0dc42fb76b05ab04ae42107730cd0abda12cb8985e0fd9cd69e45f8ff39e45"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.7.0/wh_0.7.0_linux_arm64.tar.gz"
-      sha256 "f424bfc665d126b806a444935a69d6cbc73f6ead04837127fa559222fe6ee4f8"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.8.0/wh_0.8.0_linux_arm64.tar.gz"
+      sha256 "f0638c26e5edfc6fae568f956559471a8be2deb720d80270cb92308b897099bc"
     end
 
     on_intel do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.7.0/wh_0.7.0_linux_amd64.tar.gz"
-      sha256 "e38e99ec41b879e543df5e1cf47ca52dc62294a437a4bceadc4b4fc38bb6562a"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.8.0/wh_0.8.0_linux_amd64.tar.gz"
+      sha256 "d42d29f7dc41c5efc623fa02da2a516ac0d74c7e5524823b2e4ec9d7664d4358"
     end
   end
 
   def install
     bin.install "wh"
+    fish_completion.install "wh.fish"
     pkgshare.install "examples"
   end
 
   test do
     assert_equal version.to_s, shell_output("#{bin}/wh --version").strip
+    assert_match "purge", shell_output("#{bin}/wh completion fish")
     ENV["WH_HOME"] = (testpath/"registry").to_s
     studio = pkgshare/"examples/studio"
     system bin/"wh", "attach", studio/".workspace-harness", studio
