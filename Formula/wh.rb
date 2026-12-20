@@ -7,25 +7,25 @@ class Wh < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.0/wh_0.11.0_darwin_arm64.tar.gz"
-      sha256 "b4c34672bb1b2c90987b4e22219189f316a2bc3db07794600ab5d0bd532c66d1"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.1/wh_0.11.1_darwin_arm64.tar.gz"
+      sha256 "5a9f831b7c8818168cfa265fce52ecc898edc49261e8cf6386f5d026382d1dff"
     end
 
     on_intel do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.0/wh_0.11.0_darwin_amd64.tar.gz"
-      sha256 "305e478a2c5bff8a2642ba7d827f540323561c2c9b7b69a995090a11eb163923"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.1/wh_0.11.1_darwin_amd64.tar.gz"
+      sha256 "8686eed1796e18fc561c0bd8f467467d8542a7d94427239dc773df573293e048"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.0/wh_0.11.0_linux_arm64.tar.gz"
-      sha256 "9e6f19f69c16738c734ca5199b851f49e03ab7e6a5b02e1c536fc484b5fdca43"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.1/wh_0.11.1_linux_arm64.tar.gz"
+      sha256 "582398bbf291bf9f13b5b83b4ffc1cf55063d6739ebd231eda413a0cbde9a842"
     end
 
     on_intel do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.0/wh_0.11.0_linux_amd64.tar.gz"
-      sha256 "6e33f28de2d60c8353786a229874e3253ef5aa57b08a65743969b56bbfd3ae26"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.1/wh_0.11.1_linux_amd64.tar.gz"
+      sha256 "52363312b746ec4828542a4af0eade9d10b04e7563c46d0db0cdb2bf243fb91c"
     end
   end
 
@@ -41,7 +41,8 @@ class Wh < Formula
     ENV["WH_HOME"] = (testpath/"registry").to_s
     studio = pkgshare/"examples/studio"
     system bin/"wh", "attach", studio/".workspace-harness", studio
-    assert_match "studio", shell_output("#{bin}/wh workspaces --json")
+    inventory = JSON.parse(shell_output("#{bin}/wh workspaces --cwd #{studio} --json"))
+    assert_equal ["studio"], inventory.fetch("items").select { |row| row.fetch("current") }.map { |row| row.fetch("id") }
     assert_match "services/reservations", shell_output("#{bin}/wh resolve booking --cwd #{studio}")
   end
 end
