@@ -43,7 +43,8 @@ class Wh < Formula
     studio = pkgshare/"examples/studio"
     system bin/"wh", "attach", studio/".workspace-harness", studio
     inventory = JSON.parse(shell_output("#{bin}/wh workspaces --cwd #{studio} --json"))
-    assert_equal ["studio"], inventory.fetch("items").select { |row| row.fetch("current") }.map { |row| row.fetch("id") }
+    current = inventory.fetch("items").select { |row| row.fetch("current") }
+    assert_equal ["studio"], current.map { |row| row.fetch("id") }
     assert_match "services/reservations", shell_output("#{bin}/wh resolve booking --cwd #{studio}")
   end
 end
