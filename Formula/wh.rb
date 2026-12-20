@@ -7,25 +7,25 @@ class Wh < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.1/wh_0.11.1_darwin_arm64.tar.gz"
-      sha256 "5a9f831b7c8818168cfa265fce52ecc898edc49261e8cf6386f5d026382d1dff"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.12.0/wh_0.12.0_darwin_arm64.tar.gz"
+      sha256 "8682a4591aa9c4141f41bd8eeece95578da535c664274d688df3bf1817860c63"
     end
 
     on_intel do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.1/wh_0.11.1_darwin_amd64.tar.gz"
-      sha256 "8686eed1796e18fc561c0bd8f467467d8542a7d94427239dc773df573293e048"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.12.0/wh_0.12.0_darwin_amd64.tar.gz"
+      sha256 "fb32ea0a7fb4dada191ff140a3a3e50ef81028d4b504590d1f533ee0eda5ebb6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.1/wh_0.11.1_linux_arm64.tar.gz"
-      sha256 "582398bbf291bf9f13b5b83b4ffc1cf55063d6739ebd231eda413a0cbde9a842"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.12.0/wh_0.12.0_linux_arm64.tar.gz"
+      sha256 "fc9a0e530f253576d100e9cc805350c53703c1b6e56a634d9bc16871253900a6"
     end
 
     on_intel do
-      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.11.1/wh_0.11.1_linux_amd64.tar.gz"
-      sha256 "52363312b746ec4828542a4af0eade9d10b04e7563c46d0db0cdb2bf243fb91c"
+      url "https://github.com/gertyhiler/workspace-harness/releases/download/v0.12.0/wh_0.12.0_linux_amd64.tar.gz"
+      sha256 "a08309eff9de402b9c41dffd955f77e918987ca91f2c2700862fb7fa7e1a687f"
     end
   end
 
@@ -37,6 +37,7 @@ class Wh < Formula
 
   test do
     assert_equal version.to_s, shell_output("#{bin}/wh --version").strip
+    assert_match "worktree", shell_output("#{bin}/wh --help")
     assert_match "purge", shell_output("#{bin}/wh completion fish")
     ENV["WH_HOME"] = (testpath/"registry").to_s
     studio = pkgshare/"examples/studio"
